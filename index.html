@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SustainaWaste | Sustainable Living</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="auth-container" class="container">
+        <div class="form-box">
+            <h2 id="form-title">Welcome Back</h2>
+            <p>Track waste. Save the planet.</p>
+            <form id="auth-form">
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" id="main-btn">Login</button>
+            </form>
+            <p id="toggle-text">Don't have an account? <span onclick="toggleAuth()">Sign Up</span></p>
+        </div>
+    </div>
+
+    <div id="dashboard-container" class="container hidden">
+        <nav>
+            <h1>Sustaina<span>Waste</span></h1>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </nav>
+
+        <main class="dashboard-grid">
+            <div class="card stat-card">
+                <h3>Total Waste Saved</h3>
+                <p class="big-number"><span id="stat-waste">0</span> <span>kg</span></p>
+            </div>
+            <div class="card stat-card">
+                <h3>CO₂ Prevented</h3>
+                <p class="big-number"><span id="stat-co2">0</span> <span>kg</span></p>
+            </div>
+
+            <div class="card wide">
+                <h3>Weekly Progress</h3>
+                <canvas id="wasteChart"></canvas>
+            </div>
+
+            <div class="card wide">
+                <h3>Pantry Manager (Expiry Alerts)</h3>
+                <div class="input-group">
+                    <input type="text" id="pantry-item" placeholder="Food Name">
+                    <input type="date" id="expiry-date">
+                    <button onclick="addToPantry()" class="pantry-btn">Track Item</button>
+                </div>
+                <ul id="pantry-list"></ul>
+            </div>
+
+            <div class="card wide">
+                <h3>Log Wasted Food</h3>
+                <div class="input-group">
+                    <input type="text" id="waste-name" placeholder="What was wasted?">
+                    <input type="number" id="waste-weight" placeholder="Weight (kg)" step="0.1">
+                    <button onclick="logWaste()" class="waste-btn">Log Waste</button>
+                </div>
+                <ul id="waste-history"></ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
